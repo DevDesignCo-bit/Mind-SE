@@ -1,0 +1,129 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24292c;
+  background: #edf4fb;
+  font-synthesis: none;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #095686; outline-offset: 4px; }
+
+.landing {
+  --sky: #92c5fb;
+  width: min(100%, 520px);
+  min-height: 100svh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  container-type: inline-size;
+  background: #fff;
+}
+.hero { position: relative; background: var(--sky); }
+.hero-copy { position: relative; z-index: 1; padding: 18px 16px 0; text-align: center; }
+.brand { display: block; width: 62px; height: 13px; margin: 0 auto; }
+.hero h1 { margin: 0; }
+.intro { max-width: 39ch; margin: 14px auto 0; color: #153954; font-size: 13px; line-height: 1.24; }
+.language {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #fff;
+}
+.language a {
+  display: grid;
+  place-items: center;
+  min-width: 33px;
+  min-height: 28px;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-decoration: none;
+}
+.language a[aria-current] { background: #2874b5; color: #fff; font-weight: 700; }
+.hero-photo { display: block; width: 100%; height: auto; margin-top: -19px; }
+.offer {
+  position: relative;
+  margin: clamp(-190px, -38cqw, -107px) 15px 0;
+  border: 1px solid #d6d6d6;
+  padding: 40px 11px 20px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 90%);
+  text-align: center;
+}
+.pitch { max-width: 30ch; margin: 0 auto 39px; color: #555; font-size: 17px; line-height: 1.25; }
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 8px;
+  row-gap: 7px;
+  margin: 0 0 15px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: clamp(9px, 2.45cqw, 12px);
+}
+.contacts li, .contacts a { display: inline-flex; align-items: center; gap: 4px; }
+.contacts svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contacts a { text-decoration: none; }
+.contacts a:hover { text-decoration: underline; }
+.buy {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 7px;
+  background: #4199e2;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  text-decoration: none;
+  animation: buy-pulse 2.6s ease-out 2;
+}
+.buy:hover { animation-play-state: paused; }
+
+@keyframes buy-pulse {
+  0%, 62%, 100% { box-shadow: 0 0 0 0 rgb(65 153 226 / 0%); }
+  70% { box-shadow: 0 0 0 0 rgb(65 153 226 / 34%); }
+  89% { box-shadow: 0 0 0 7px rgb(65 153 226 / 0%); }
+}
+.price { margin: 20px 0 0; font-size: 14px; line-height: 1.4; }
+.disclaimer { max-width: 60ch; margin: 39px auto 0; padding: 0 15px; text-align: center; font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; }
+.footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px 16px; flex: 1; padding: 55px 15px 14px; font-size: 13px; }
+.footer a { display: inline-block; padding-block: 4px; }
+
+@media (min-width: 850px) {
+  body.landing-page { display: grid; align-items: center; min-height: 100svh; padding: 32px; }
+  .landing {
+    width: min(100%, 1040px);
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr auto;
+    border-radius: 24px;
+    box-shadow: 0 16px 56px #27445620;
+  }
+  .hero { grid-row: 1 / -1; align-self: stretch; display: flex; flex-direction: column; border-radius: 24px 0 0 24px; overflow: hidden; }
+  .hero-copy { padding-top: 30px; }
+  .language { top: 12px; right: 12px; }
+  .intro { font-size: 15px; }
+  .hero-photo { flex: 1; min-height: 0; object-fit: cover; object-position: center; margin-top: 0; }
+  .offer { grid-row: 2; grid-column: 2; margin: 0 25px; padding: 34px 18px 20px; align-self: end; }
+  .pitch { font-size: 19px; }
+  .disclaimer { grid-row: 3; grid-column: 2; margin: 24px auto 0; padding: 0 29px 12px; line-height: 1.4; }
+  .footer { grid-row: 4; grid-column: 2; padding: 0 12px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buy { animation: none; }
+}
